@@ -1,0 +1,8 @@
+/* TOPIC: external CSS, used by both the Pug page and the EJS page */
+body { /* the whole page */
+  font-family: sans-serif; /* a clean font */
+  margin: 2rem; /* space around the content */
+} /* end of body */
+nav a { /* links inside nav */
+  margin-right: 1rem; /* space to the right of each link */
+} /* end of nav a */

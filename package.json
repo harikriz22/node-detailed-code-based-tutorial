@@ -1,0 +1,24 @@
+{
+  "name": "node-notes-project",
+  "version": "1.0.0",
+  "description": "Every topic from the Node-notes repo as runnable, line-by-line commented code",
+  "main": "16-institute-app/server.js",
+  "scripts": {
+    "start": "node 16-institute-app/server.js",
+    "dev": "nodemon 16-institute-app/server.js",
+    "hello": "node 01-basics/hello.js",
+    "test": "node --test"
+  },
+  "license": "ISC",
+  "dependencies": {
+    "dotenv": "^18.0.10",
+    "ejs": "^7.0.2",
+    "express": "^5.3.0",
+    "mongoose": "^9.13.6",
+    "multer": "^2.5.0",
+    "pug": "^3.0.4"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.14"
+  }
+}

@@ -1,0 +1,73 @@
+//- Comments stand above the line they explain, because Pug has no end-of-line comments.
+//- becomes <!DOCTYPE html>
+doctype html
+//- becomes <html lang="en"> ... </html>
+html(lang="en")
+  //- two spaces deeper = inside html
+  head
+    //- "=" prints a variable sent by res.render()
+    title= title
+    //- external CSS file
+    link(rel="stylesheet" href="styles.css")
+    //- internal CSS: the dot means "everything below is plain text", here two CSS rules (for p and div)
+    style.
+      p { color: green; background-color: black; }
+      div { border: 1px solid purple; }
+  //- the visible part of the page
+  body
+    //- insert the content of navbar.pug
+    include navbar
+    //- a tag followed by its text
+    h1 This is my heading
+    //- a paragraph with a variable
+    p= message
+    //- p. starts a paragraph with several lines of text
+    p.
+      This is line 1 of this paragraph.
+      This is line 2 of this paragraph.
+      This is line 3 of this paragraph.
+    //- # sets an id
+    h2#main-header Real Fake Doors
+    //- . sets a class
+    p.greeting Hey! Are you tired of real doors cluttering up your house?
+    //- without a tag name Pug creates a div
+    .call-to-action Get on down to Real Fake Doors!
+    //- other attributes
+    input(type="password" name="userpwd" aria-label="Password")
+    //- a line starting with "-" is JavaScript: nothing is printed (the slide misspells this name as felineAttibutes)
+    - const felineAttributes = { src: "cat-pic.png", alt: "maine coon cat" }
+    //- &attributes copies a whole object into attributes (there is no picture file, so you will see the alt text)
+    img&attributes(felineAttributes)
+    //- inline CSS as text (the slide forgot the closing bracket)
+    div(style="color: aqua; background-color: blue;") Inline style from text
+    //- inline CSS from an object ("mint" on the slide is not a real CSS colour, so we use "white")
+    - const divColors = { color: "white", "background-color": "darkturquoise" }
+    //- use that object as the style
+    div(style=divColors) Inline style from an object
+    //- loop: repeat the lines below for each number
+    for num in [1, 2, 3, 4]
+      //- a paragraph, created 4 times
+      p hello
+    //- loop with the position: the VALUE comes first, then the INDEX, which starts at 0
+    for num, i in [1, 2, 3, 4]
+      //- 1+0, 2+1, 3+2, 4+3 gives 1, 3, 5, 7
+      p= num + i
+    //- an array to loop through (the slide named these "key, value", but the value really comes first)
+    - const fruits = ["apple", "orange", "mango"]
+    //- visit every fruit
+    for fruit, index in fruits
+      //- for example: 0 - apple
+      p= index + " - " + fruit
+    //- looping through an object: again the value first, then the key
+    for value, key in { name: "Arun", course: "MERN" }
+      //- for example: name: Arun
+      p= key + ": " + value
+    //- condition: only one of the two paragraphs is created
+    - const isUser = false
+    //- is it true?
+    if isUser
+      //- shown when true
+      p welcome user
+    else
+      //- shown when false (this one appears)
+      p hi welcome

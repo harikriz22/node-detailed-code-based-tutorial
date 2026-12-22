@@ -1,0 +1,5 @@
+<%# A re-usable part. This is an EJS comment: it is not sent to the browser. %>
+<nav> <%# navigation area %>
+  <a href="/">Home</a> <%# a link to the home page %>
+  <strong><%= typeof title != 'undefined' ? title : 'Page Title' %></strong> <%# use title when it was passed, otherwise a default %>
+</nav> <%# end of nav %>

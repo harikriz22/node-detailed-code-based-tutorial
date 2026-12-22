@@ -1,0 +1,25 @@
+<!DOCTYPE html> <%# a modern HTML page %>
+<html lang="en"> <%# start of the page %>
+  <head> <%# information about the page %>
+    <title>EJS page</title> <%# the text on the browser tab %>
+    <link rel="stylesheet" href="/styles.css"> <%# the CSS file from the public folder %>
+  </head> <%# end of head %>
+  <body> <%# the visible part %>
+    <%- include('./navbar') %> <%# insert navbar.ejs without a title, so its default is shown %>
+    <%- include('./navbar', { title: 'My Title' }) %> <%# insert it again and pass a title %>
+    <h1><%= data %></h1> <%# print a variable %>
+    <% if (data) { %> <%# condition: is there any data? %>
+      <h2>Hello</h2> <%# shown when yes %>
+    <% } else { %> <%# otherwise %>
+      <h2>Hi</h2> <%# shown when no %>
+    <% } %> <%# end of the condition %>
+    <ul> <%# start of the list %>
+      <% articles.forEach((article) => { %> <%# loop: repeat for each article (the slide uses map; forEach fits better, as no new array is needed) %>
+        <li> <%# one list item %>
+          <h2><%= article.title %></h2> <%# the title of this article %>
+          <p><%= article.body %></p> <%# the text of this article %>
+        </li> <%# end of the item %>
+      <% }) %> <%# end of the loop %>
+    </ul> <%# end of the list %>
+  </body> <%# end of body %>
+</html> <%# end of the page %>

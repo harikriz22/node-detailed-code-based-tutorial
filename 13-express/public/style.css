@@ -1,0 +1,9 @@
+/* TOPIC: a static CSS file, loaded by index.html */
+body { /* the whole page */
+  font-family: sans-serif; /* a clean font */
+  margin: 2rem; /* space around the content */
+} /* end of body */
+label { /* every form label */
+  display: block; /* each one on its own line */
+  margin-bottom: 1rem; /* space below it */
+} /* end of label */

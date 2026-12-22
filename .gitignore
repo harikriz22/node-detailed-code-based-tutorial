@@ -1,0 +1,8 @@
+# Git skips everything listed here (lines starting with # are comments)
+# Downloaded packages: rebuild them any time with "npm install"
+node_modules
+# Real settings and passwords must never be uploaded
+.env
+# Files that the examples create while running
+sandbox
+uploads
